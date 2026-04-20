@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Uylar ro‘yxati</h2>
+
+<div class="cards">
+    {% for house in houses %}
+    <div class="card">
+        <img src="{{ house.image.url }}">
+        <h3>{{ house.price }} y.e.</h3>
+        <p>{{ house.title }}</p>
+        <a class="btn" href="{% url 'detail' house.id %}">Batafsil</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

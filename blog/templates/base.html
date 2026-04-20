@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uy Ijarasi</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(to right, #5f9cff, #7b4bff);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffffcc;
+            padding: 15px 40px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .menu a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            color: blue;
+        }
+
+        .container {
+            width: 80%;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+        }
+
+        .card {
+            width: 30%;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .btn {
+            background: green;
+            color: white;
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .contact-box {
+            display: none;
+            position: absolute;
+            right: 40px;
+            top: 70px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🏠 Uy Ijarasi</div>
+
+    <div class="menu">
+        <a href="/">Barchasi</a>
+        <a href="{% url 'by_category' 1 %}">Hovli</a>
+        <a href="{% url 'by_category' 2 %}">Uy</a>
+        <a href="{% url 'by_category' 3 %}">Dala hovli</a>
+        <a href="#" onclick="toggleContact()">Aloqa</a>
+    </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contactBox" class="contact-box">
+    <p>Email: example@gmail.com</p>
+    <p>Tel: +998 90 123 45 67</p>
+    <p>Manzil: Toshkent</p>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<script>
+function toggleContact() {
+    let box = document.getElementById("contactBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
